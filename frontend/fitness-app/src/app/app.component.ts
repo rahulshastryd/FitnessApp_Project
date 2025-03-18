@@ -1,10 +1,23 @@
 import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { KeycloakProfile } from 'keycloak-js';
+
 
 @Component({
-  selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss']
+    selector: 'app-root',
+    standalone: true,
+    imports: [RouterOutlet],
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
   title = 'fitness-app';
+  public isLoggedIn = false;
+  public userProfile: KeycloakProfile | null = null;
+
+
+  constructor() {
+  }
+  public async ngOnInit() {
+  }
 }
