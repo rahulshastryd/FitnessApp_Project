@@ -3,6 +3,9 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+import { SharedModule } from './shared/shared.module';
+import { FooterComponent } from './shared/ui/footer/footer.component';
+import { NavbarComponent } from './shared/ui/navbar/navbar.component';
 
 
 @NgModule({
@@ -11,7 +14,9 @@ import { AppComponent } from './app.component';
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    SharedModule,
+    FooterComponent, NavbarComponent
   ],
   providers: [],
   bootstrap: [AppComponent]

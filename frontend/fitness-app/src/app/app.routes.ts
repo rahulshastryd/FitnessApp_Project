@@ -1,4 +1,23 @@
 import { Routes } from '@angular/router';
+import { HomeComponent } from './components/home/home.component';
+import { LoginComponent } from './components/auth/login/login.component';
+import { PaymentsComponent } from './components/payments/payments.component';
+import { ProfileComponent } from './components/auth/profile/profile.component';
+import { RegisterComponent } from './components/auth/register/register.component';
+import { TrainersComponent } from './components/trainers/trainers.component';
+import { ProgramSessionsComponent } from './components/program-sessions/program-sessions.component';
+import { ProgramSessionDetailComponent } from './components/program-sessions/program-session-detail/program-session-detail.component';
 
 export const routes: Routes = [
-];
+    { path: '', redirectTo: '/home', pathMatch: 'full' },
+    { path: 'home', loadComponent: () => import('./components/home/home.component').then(m => m.HomeComponent) },
+    { path: 'program-sessions', loadChildren: () => import('./components/program-sessions/program-sessions.routes').then(m => m.programSessionsRoutes) },
+    { path: 'login', component: LoginComponent },
+    { path: 'register', component: RegisterComponent },
+    { path: 'profile', component: ProfileComponent },
+    { path: 'program-sessions', component: ProgramSessionsComponent },
+    { path: 'program-session/:id', component: ProgramSessionDetailComponent },
+    { path: 'trainers', component: TrainersComponent },
+    { path: 'payments', component: PaymentsComponent },
+    { path: '**', redirectTo: '' } // Redirect unknown routes to Home
+  ];

@@ -1,0 +1,38 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { ProgramSession } from 'src/app/models/program-session.model';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class ProgramSessionService {
+  private apiUrl = 'https://localhost:7075/api/program-sessions';
+
+  constructor(private http: HttpClient) {}
+
+  // Fetch all program sessions
+  getAllSessions(): Observable<ProgramSession[]> {
+    return this.http.get<ProgramSession[]>(this.apiUrl);
+  }
+
+  // Fetch a single session by ID
+  getSessionById(id: string): Observable<ProgramSession> {
+    return this.http.get<ProgramSession>(`${this.apiUrl}/${id}`);
+  }
+
+  // Create a new program session
+  createSession(session: ProgramSession): Observable<ProgramSession> {
+    return this.http.post<ProgramSession>(this.apiUrl, session);
+  }
+
+  // Update a session
+  updateSession(id: string, session: ProgramSession): Observable<ProgramSession> {
+    return this.http.put<ProgramSession>(`${this.apiUrl}/${id}`, session);
+  }
+
+  // Delete a session
+  deleteSession(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
+}
