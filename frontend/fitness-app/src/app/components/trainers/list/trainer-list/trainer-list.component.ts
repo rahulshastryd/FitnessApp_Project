@@ -1,8 +1,9 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { TrainerService } from 'src/app/services/trainer.service';
 
 @Component({
-  imports: [],
+  imports: [CommonModule],
   templateUrl: './trainer-list.component.html',
   styleUrl: './trainer-list.component.scss'
 })
@@ -12,17 +13,20 @@ export class TrainerListComponent implements OnInit {
 
   constructor(private trainerService: TrainerService) {}
 
-  ngOnInit(): void {
-    this.trainerService.getTrainers().subscribe(
-      (data) => {
+  ngOnInit() {
+    this.trainerService.getTrainers().subscribe({
+      next: (data) => {
         this.trainers = data;
         this.isLoading = false;
+        console.log("Trainers=",data)
       },
-      (error) => {
-        console.error('Error fetching trainers', error);
+      error: (err) => {
+        debugger
+        console.log(err)
+        console.error('Error fetching trainers:', err);
         this.isLoading = false;
-      }
-    );
+      },
+    });
   }
 }
 

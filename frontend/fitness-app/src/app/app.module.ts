@@ -6,6 +6,8 @@ import { AppComponent } from './app.component';
 import { SharedModule } from './shared/shared.module';
 import { FooterComponent } from './shared/ui/footer/footer.component';
 import { NavbarComponent } from './shared/ui/navbar/navbar.component';
+import { HttpClient } from '@angular/common/http';
+
 
 
 @NgModule({
@@ -16,6 +18,7 @@ import { NavbarComponent } from './shared/ui/navbar/navbar.component';
     BrowserModule,
     AppRoutingModule,
     SharedModule,
+    HttpClient,
     FooterComponent, NavbarComponent
   ],
   providers: [],

@@ -47,10 +47,26 @@ namespace API
             builder.Services.AddScoped<ProgramSessionService>();
             builder.Services.AddScoped<IBookingRepository, BookingRepository>();
             builder.Services.AddScoped<BookingService>();
+            builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
+            builder.Services.AddScoped<TrainerService>();
 
 
             builder.Services.AddDbContext<FitnessAppDbContext>(options =>
                     options.UseNpgsql(builder.Configuration.GetConnectionString("PostgresConnection")));
+
+            // Configure CORS
+            var allowedOrigins = "_allowedOrigins";
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy(name: allowedOrigins,
+                    policy =>
+                    {
+                        policy.WithOrigins("http://localhost:4200") // Adjust to your Angular frontend URL
+                              .AllowAnyHeader()
+                              .AllowAnyMethod()
+                              .AllowCredentials(); // Required if using authentication
+                    });
+            });
 
 
             builder.Services.AddAuthorization();
@@ -69,6 +85,9 @@ namespace API
                 });
                 app.MapScalarApiReference();
             }
+
+            // Enable CORS
+            app.UseCors(allowedOrigins);
 
             app.UseHttpsRedirection();
 

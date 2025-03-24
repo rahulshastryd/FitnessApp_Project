@@ -17,7 +17,7 @@ export const routes: Routes = [
     { path: 'profile', component: ProfileComponent },
     { path: 'program-sessions', component: ProgramSessionsComponent },
     { path: 'program-session/:id', component: ProgramSessionDetailComponent },
-    { path: 'trainers', component: TrainersComponent },
+    { path: 'trainers', loadChildren: () => import('./components/trainers/trainers.module').then(m => m.TrainersModule) },
     { path: 'payments', component: PaymentsComponent },
     { path: '**', redirectTo: '' } // Redirect unknown routes to Home
   ];

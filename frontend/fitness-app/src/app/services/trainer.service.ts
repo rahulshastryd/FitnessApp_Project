@@ -13,6 +13,7 @@ export class TrainerService {
   constructor(private http: HttpClient) {}
 
   getTrainers(): Observable<Trainer[]> {
+    debugger
     return this.http.get<Trainer[]>(this.apiUrl);
   }
 
