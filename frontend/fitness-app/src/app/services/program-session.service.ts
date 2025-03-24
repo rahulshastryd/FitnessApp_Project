@@ -7,7 +7,8 @@ import { ProgramSession } from 'src/app/models/program-session.model';
   providedIn: 'root',
 })
 export class ProgramSessionService {
-  private apiUrl = 'https://localhost:7075/api/program-sessions';
+    private apiUrl = 'https://localhost:7075/api/program-sessions';
+//   private apiUrl = `http://localhost:4200/assets/mock-program-sessions.json`; // Mock data file
 
   constructor(private http: HttpClient) {}
 

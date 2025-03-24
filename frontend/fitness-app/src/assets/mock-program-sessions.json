@@ -1,0 +1,29 @@
+[
+    {
+        "id": "1",
+        "name": "Morning Yoga",
+        "description": "A calming yoga session to start your day.",
+        "duration": 60,
+        "trainerId": "101",
+        "price": 299,
+        "imageUrl": "assets/images/yoga.jpg"
+    },
+    {
+        "id": "2",
+        "name": "HIIT Workout",
+        "description": "A high-intensity workout to burn calories fast.",
+        "duration": 45,
+        "trainerId": "102",
+        "price": 399,
+        "imageUrl": "assets/images/hiit.jpg"
+    },
+    {
+        "id": "3",
+        "name": "Strength Training",
+        "description": "Build muscle with strength-based exercises.",
+        "duration": 90,
+        "trainerId": "103",
+        "price": 499,
+        "imageUrl": "assets/images/strength.jpg"
+    }
+]

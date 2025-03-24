@@ -1,0 +1,17 @@
+[
+    {
+        "id": 1,
+        "name": "John Doe",
+        "specialization": "Yoga & Meditation"
+    },
+    {
+        "id": 2,
+        "name": "Jane Smith",
+        "specialization": "HIIT & Cardio"
+    },
+    {
+        "id": 3,
+        "name": "Mark Wilson",
+        "specialization": "Strength Training"
+    }
+]

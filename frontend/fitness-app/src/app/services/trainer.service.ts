@@ -7,7 +7,8 @@ import { Trainer } from '../models/trainer.model';
   providedIn: 'root',
 })
 export class TrainerService {
-  private apiUrl = '/api/trainers';
+  private apiUrl = 'https://localhost:7075/api/trainers';
+  // private apiUrl = 'http://localhost:4200/assets/mock-trainers.json'; // Path to mock data
 
   constructor(private http: HttpClient) {}
 

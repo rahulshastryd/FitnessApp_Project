@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
-import { KeycloakService } from 'keycloak-angular';
 
 @Component({
   selector: 'app-navbar',
@@ -15,14 +14,6 @@ export class NavbarComponent {
   userName: string | null = null;
 
   constructor(private router: Router) {
-    // this.keycloakService.isLoggedIn().then((loggedIn) => {
-    //   this.isAuthenticated = loggedIn;
-    //   if (loggedIn) {
-    //     this.keycloakService.loadUserProfile().then((profile) => {
-    //       this.userName = profile.username;
-    //     });
-    //   }
-    // });
   }
 
   toggleMenu() {
@@ -31,9 +22,11 @@ export class NavbarComponent {
 
   login() {
     // this.keycloakService.login();
+    console.log('Login clicked');
   }
 
   logout() {
     // this.keycloakService.logout();
+    console.log('Logout clicked');
   }
 }
