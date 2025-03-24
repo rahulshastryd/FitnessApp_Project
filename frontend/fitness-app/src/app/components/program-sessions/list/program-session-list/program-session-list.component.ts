@@ -20,11 +20,18 @@ export class ProgramSessionListComponent implements OnInit {
       next: (sessions) => {
         this.programSessions = sessions;
         this.isLoading = false;
+        console.log("sessions=",sessions)
       },
       error: (error) => {
         console.error('Error fetching program sessions:', error);
         this.isLoading = false;
       },
     });
+  }
+
+  calculateDuration(startTime: string, endTime: string): number {
+    const start = new Date(startTime);
+    const end = new Date(endTime);
+    return Math.abs(Math.floor((end.getTime() - start.getTime()) / (1000 * 60))); // Convert milliseconds to minutes
   }
 }

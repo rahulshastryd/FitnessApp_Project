@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/program-sessions")]
     [ApiController]
     public class ProgramSessionsController : ControllerBase
     {
@@ -19,7 +19,7 @@ namespace API.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles = "Admin,Trainer,User")]
+        //[Authorize(Roles = "Admin,Trainer,User")]
         public async Task<IActionResult> GetAllSessions()
         {
             return Ok(await _sessionService.GetAllSessionsAsync());

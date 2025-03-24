@@ -26,7 +26,8 @@ namespace Core.Services
                 Speciality = t.Speciality,
                 Experience = t.Experience,
                 Email = t.Email,
-                Phone = t.Phone
+                Phone = t.Phone,
+                ImageUrl = t.ImageUrl
             });
         }
         public async Task<TrainerDTO?> GetTrainerByIdAsync(Guid id)
@@ -40,7 +41,8 @@ namespace Core.Services
                 Speciality = trainer.Speciality,
                 Experience = trainer.Experience,
                 Email = trainer.Email,
-                Phone = trainer.Phone
+                Phone = trainer.Phone,
+                ImageUrl = trainer.ImageUrl
             };
         }
 
@@ -53,7 +55,8 @@ namespace Core.Services
                 Speciality = trainerDto.Speciality,
                 Experience = trainerDto.Experience,
                 Email = trainerDto.Email,
-                Phone = trainerDto.Phone
+                Phone = trainerDto.Phone,
+                ImageUrl = trainerDto.ImageUrl
             };
             await _trainerRepository.AddTrainerAsync(trainer);
         }
@@ -69,6 +72,7 @@ namespace Core.Services
             trainer.Experience = trainerDto.Experience;
             trainer.Email = trainerDto.Email;
             trainer.Phone = trainerDto.Phone;
+            trainer.ImageUrl = trainerDto.ImageUrl;
             
             await _trainerRepository.UpdateTrainerAsync(trainer);
         }
