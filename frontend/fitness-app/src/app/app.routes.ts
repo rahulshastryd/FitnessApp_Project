@@ -7,6 +7,7 @@ import { RegisterComponent } from './components/auth/register/register.component
 import { TrainersComponent } from './components/trainers/trainers.component';
 import { ProgramSessionsComponent } from './components/program-sessions/program-sessions.component';
 import { ProgramSessionDetailComponent } from './components/program-sessions/program-session-detail/program-session-detail.component';
+import { ForbiddenComponent } from './components/auth/forbidden/forbidden.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -19,5 +20,6 @@ export const routes: Routes = [
     { path: 'program-session/:id', component: ProgramSessionDetailComponent },
     { path: 'trainers', loadChildren: () => import('./components/trainers/trainers.module').then(m => m.TrainersModule) },
     { path: 'payments', component: PaymentsComponent },
+    { path: 'forbidden', component: ForbiddenComponent },
     { path: '**', redirectTo: '' } // Redirect unknown routes to Home
   ];

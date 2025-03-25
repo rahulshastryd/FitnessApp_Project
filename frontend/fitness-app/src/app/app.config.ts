@@ -1,9 +1,17 @@
 import { provideRouter } from '@angular/router';
 import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
-import { AutoRefreshTokenService, INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG, includeBearerTokenInterceptor, provideKeycloak, UserActivityService, withAutoRefreshToken } from 'keycloak-angular';
+import { AutoRefreshTokenService, createInterceptorCondition, INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG, IncludeBearerTokenCondition, includeBearerTokenInterceptor, provideKeycloak, UserActivityService, withAutoRefreshToken } from 'keycloak-angular';
 
 import { routes } from './app.routes';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
+
+const urlCondition = createInterceptorCondition<IncludeBearerTokenCondition>({
+  urlPattern: /^https:\/\/localhost:7075\/api\/.*$/, // ✅ Match backend API calls
+  httpMethods: ['DELETE','GET','PUT','POST'], // Apply to all HTTP methods (GET, POST, etc.)
+  //include: true, // Ensure token is included
+  authorizationHeaderName: 'Authorization', // Default header
+  bearerPrefix: 'Bearer' // Default prefix
+});
 
 export const provideKeycloakAngular = () =>
     provideKeycloak({
@@ -36,13 +44,7 @@ export const appConfig: ApplicationConfig = {
     {
       provide: INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG,
       useValue: [
-        {
-          urlPattern: /^https:\/\/localhost:7075\/api\/.*$/, // ✅ Match backend API calls
-          httpMethod: 'ANY', // Apply to all HTTP methods (GET, POST, etc.)
-          include: true, // Ensure token is included
-          authorizationHeaderName: 'Authorization', // Default header
-          bearerPrefix: 'Bearer' // Default prefix
-        }
+        urlCondition
       ]
     }
   ]
