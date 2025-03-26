@@ -1,3 +1,5 @@
+import { Trainer } from "./trainer.model";
+
 export interface ProgramSession {
     id: string;
     name: string;
@@ -5,6 +7,7 @@ export interface ProgramSession {
     startTime:string; 
     endTime:string;// Duration in minutes
     trainerId: string;
+    trainer: Trainer
     price: number;
     imageUrl?: string;
 }

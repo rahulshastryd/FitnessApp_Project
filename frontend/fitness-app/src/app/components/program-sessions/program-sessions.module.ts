@@ -3,10 +3,11 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { programSessionsRoutes } from './program-sessions.routes';
 import { ProgramSessionListComponent } from './list/program-session-list/program-session-list.component';
+import { ProgramSessionDetailComponent } from './program-session-detail/program-session-detail.component';
 
 
 @NgModule({
-  declarations: [ProgramSessionListComponent],
-  imports: [CommonModule, RouterModule.forChild(programSessionsRoutes)],
+  declarations: [],
+  imports: [CommonModule, RouterModule.forChild(programSessionsRoutes),ProgramSessionListComponent,ProgramSessionDetailComponent],
 })
 export class ProgramSessionsModule {}

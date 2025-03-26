@@ -19,7 +19,7 @@ export class ProgramSessionService {
 
   // Fetch a single session by ID
   getSessionById(id: string): Observable<ProgramSession> {
-    return this.http.get<ProgramSession>(`${this.apiUrl}/${id}`);
+    return this.http.get<ProgramSession>(`${this.apiUrl}/${id}/bookings`);
   }
 
   // Create a new program session

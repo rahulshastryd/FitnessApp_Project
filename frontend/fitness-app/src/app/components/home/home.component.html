@@ -1,7 +1,30 @@
-<div class="text-center p-10 bg-blue-500 text-white">
-    <h1 class="text-4xl font-bold">Welcome to FitnessApp</h1>
-    <p class="mt-4">Join the best fitness classes with expert trainers!</p>
-    <a routerLink="/classes" class="mt-6 inline-block px-6 py-3 bg-white text-blue-500 font-semibold rounded-lg">
-        Explore Classes
+<div class="h-screen flex flex-col items-center justify-center bg-gradient-to-br from-blue-500 to-indigo-600 text-white px-6">
+    <!-- Logo/Icon -->
+    <div class="mb-4 animate-bounce">
+        <img src="https://cdn-icons-png.flaticon.com/512/3044/3044236.png" 
+             alt="Fitness Logo" 
+             class="w-16 h-16 md:w-20 md:h-20 shadow-lg rounded-full">
+    </div>
+
+    <!-- Main Title -->
+    <h1 class="text-5xl md:text-4xl sm:text-3xl font-extrabold animate-fade-in">
+        Welcome to <span class="text-yellow-300">Fitness Academy</span> 🏋️‍♂️
+    </h1>
+    
+    <!-- Subtitle -->
+    <p class="mt-4 text-lg md:text-xl text-gray-200 max-w-lg text-center animate-slide-up">
+        Join the best fitness classes with expert trainers and elevate your fitness journey!
+    </p>
+
+    <!-- Call to Action Button -->
+    <a [routerLink]="['/','program-sessions']" 
+       class="mt-6 px-8 py-3 bg-yellow-300 text-indigo-700 font-bold text-lg rounded-full shadow-lg transition-all duration-300 hover:scale-110 hover:bg-yellow-400 focus:ring-4 focus:ring-yellow-500">
+        🚀 Explore Classes
     </a>
+
+    <div class="absolute bottom-0 w-full">
+        <div class="w-full h-20 bg-gradient-to-b from-transparent to-white"></div>
+    </div>    
 </div>
+
+

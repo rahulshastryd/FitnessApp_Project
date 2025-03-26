@@ -1,1 +1,43 @@
-<p>program-session-detail works!</p>
+<div *ngIf="isLoading" class="flex items-center justify-center h-screen text-lg font-semibold">
+    Loading session details...
+</div>
+
+<div *ngIf="errorMessage" class="text-red-500 text-center mt-5 font-semibold">
+    {{ errorMessage }}
+</div>
+
+<div *ngIf="programSession" class="max-w-4xl mx-auto p-6 bg-white rounded-lg shadow-md mt-6">
+    <!-- Video Section -->
+    <div class="relative w-full h-64 sm:h-80 md:h-96 mb-6 rounded-lg overflow-hidden">
+        <iframe class="absolute top-0 left-0 w-full h-full" [src]="safeVideoUrl"
+            title="Session Video" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+    </div>
+
+
+    <!-- Session Details -->
+    <h2 class="text-2xl font-bold text-gray-800">{{ programSession.name }}</h2>
+    <p class="text-gray-600 mt-2">{{ programSession.description }}</p>
+
+    <div class="flex flex-col sm:flex-row sm:justify-between mt-4">
+        <div>
+            <p class="text-gray-700"><strong>Start:</strong> {{ programSession.startTime | date: 'short' }}</p>
+            <p class="text-gray-700"><strong>End:</strong> {{ programSession.endTime | date: 'short' }}</p>
+            <!-- <p class="text-gray-700"><strong>Capacity:</strong> {{ programSession.capacity }} people</p> -->
+        </div>
+    </div>
+
+    <!-- Trainer Section -->
+    <div class="mt-6 flex items-center space-x-4 border-t pt-4">
+        <img [src]="programSession.trainer.imageUrl" alt="{{ programSession.trainer.name }}"
+            class="w-16 h-16 rounded-full object-cover" />
+        <div>
+            <h3 class="text-lg font-semibold text-gray-800">{{ programSession.trainer.name }}</h3>
+            <p class="text-gray-600">{{ programSession.trainer.specialization }} Trainer</p>
+            <p class="text-gray-600"><strong>Experience:</strong> {{ programSession.trainer.experience }} years</p>
+            <p class="text-gray-600"><strong>Email:</strong> {{ programSession.trainer.email }}</p>
+            <p class="text-gray-600"><strong>Phone:</strong> {{ programSession.trainer.phone }}</p>
+        </div>
+    </div>
+</div>

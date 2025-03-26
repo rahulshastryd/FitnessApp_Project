@@ -18,7 +18,7 @@
             <p class="text-yellow-500 font-bold mt-2">Date: {{ session.startTime | date}}</p>
             <p class="text-blue-500 font-bold">Timings: {{ session.startTime | date: 'shortTime'}} - {{session.endTime | date: 'shortTime' }}</p>
             <p class="text-green-500 font-bold">Duration: {{ calculateDuration(session.endTime,session.startTime) }} min</p>
-            <a [routerLink]="['/program-sessions', session.id]"
+            <a [routerLink]="[session.id , 'bookings']"
                 class="block bg-blue-500 text-white text-center py-2 mt-3 rounded-md">
                 View Details
             </a>

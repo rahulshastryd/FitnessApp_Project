@@ -20,5 +20,7 @@ export class AppComponent implements OnInit{
   constructor() {
   }
   public async ngOnInit() {
+
+    console.log("userprofile=",this.userProfile)
   }
 }

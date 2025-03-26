@@ -8,6 +8,7 @@ import { TrainersComponent } from './components/trainers/trainers.component';
 import { ProgramSessionsComponent } from './components/program-sessions/program-sessions.component';
 import { ProgramSessionDetailComponent } from './components/program-sessions/program-session-detail/program-session-detail.component';
 import { ForbiddenComponent } from './components/auth/forbidden/forbidden.component';
+import { canActivateAuthRole } from './shared/guards/auth-role.guard';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -16,8 +17,10 @@ export const routes: Routes = [
     { path: 'login', component: LoginComponent },
     { path: 'register', component: RegisterComponent },
     { path: 'profile', component: ProfileComponent },
-    { path: 'program-sessions', component: ProgramSessionsComponent },
-    { path: 'program-session/:id', component: ProgramSessionDetailComponent },
+    // { path: 'program-sessions', component: ProgramSessionsComponent,canActivate: [canActivateAuthRole],
+    //   data: { role: 'Admin' } },
+    { path: 'program-sessions', loadChildren: () => import('./components/program-sessions/program-sessions.module').then(m => m.ProgramSessionsModule) },
+    // { path: 'program-session/:id/bookings', component: ProgramSessionDetailComponent },
     { path: 'trainers', loadChildren: () => import('./components/trainers/trainers.module').then(m => m.TrainersModule) },
     { path: 'payments', component: PaymentsComponent },
     { path: 'forbidden', component: ForbiddenComponent },

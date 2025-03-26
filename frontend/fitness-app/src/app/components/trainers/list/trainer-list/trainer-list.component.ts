@@ -21,7 +21,6 @@ export class TrainerListComponent implements OnInit {
         console.log("Trainers=",data)
       },
       error: (err) => {
-        debugger
         console.log(err)
         console.error('Error fetching trainers:', err);
         this.isLoading = false;
