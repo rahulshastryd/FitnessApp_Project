@@ -6,6 +6,6 @@ import { ProgramSessionDetailComponent } from './program-session-detail/program-
 export const programSessionsRoutes: Routes = [
   // { path: '', component: ProgramSessionListComponent, canActivate: [canActivateAuthRole],
   //   data: { role: ['Admin','User','Trainer'] }},
-  { path: '', component: ProgramSessionListComponent},
-  {path: ':id/bookings',component:ProgramSessionDetailComponent}
+    { path: '', component: ProgramSessionListComponent , canActivate:[canActivateAuthRole],data:{role:'Admin'}},
+    {path: ':id/bookings',component:ProgramSessionDetailComponent , canActivate:[canActivateAuthRole],data:{role:'Admin'}}
 ];

@@ -1,9 +1,10 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
+import { HasRolesDirective } from 'keycloak-angular';
 import { TrainerService } from 'src/app/services/trainer.service';
 
 @Component({
-  imports: [CommonModule],
+  imports: [CommonModule,HasRolesDirective],
   templateUrl: './trainer-list.component.html',
   styleUrl: './trainer-list.component.scss'
 })

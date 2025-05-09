@@ -15,6 +15,8 @@ const isAccessAllowed = async (
     return false;
   }
 
+  console.log("requiredRole=",requiredRole);
+
   const hasRequiredRole = (role: string): boolean =>
     Object.values(grantedRoles.resourceRoles).some((roles) => roles.includes(role));
 

@@ -6,7 +6,8 @@ import { routes } from './app.routes';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 
 const urlCondition = createInterceptorCondition<IncludeBearerTokenCondition>({
-  urlPattern: /^https:\/\/localhost:7075\/api\/.*$/, // ✅ Match backend API calls
+  urlPattern: /^https:\/\/localhost:7075\/api\/.*$/, //  Match backend API calls
+  // urlPattern: /^https:\/\/localhost:4200\/.*$/, //  Match backend API calls
   httpMethods: ['DELETE','GET','PUT','POST'], // Apply to all HTTP methods (GET, POST, etc.)
   //include: true, // Ensure token is included
   authorizationHeaderName: 'Authorization', // Default header
