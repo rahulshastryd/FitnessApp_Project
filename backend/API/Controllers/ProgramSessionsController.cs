@@ -19,7 +19,7 @@ namespace API.Controllers
         }
 
         [HttpGet]
-        //[Authorize(Roles = "Admin,Trainer,User")]
+        [Authorize(Roles = "Admin,Trainer,User")]
         public async Task<IActionResult> GetAllSessions()
         {
             return Ok(await _sessionService.GetAllSessionsAsync());
