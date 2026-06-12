@@ -20,5 +20,7 @@ namespace Core.Services
         public async Task<ProgramSession?> GetSessionByIdAsync(Guid id) => await _sessionRepository.GetByIdAsync(id);
 
         public async Task AddSessionAsync(ProgramSession session) => await _sessionRepository.AddAsync(session);
+
+        public async Task UpdateSessionByIdAsync(ProgramSession session) => await _sessionRepository.UpdateAsync(session);
     }
 }

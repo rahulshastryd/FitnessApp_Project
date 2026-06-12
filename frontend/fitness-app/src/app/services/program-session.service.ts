@@ -28,8 +28,8 @@ export class ProgramSessionService {
   }
 
   // Update a session
-  updateSession(id: string, session: ProgramSession): Observable<ProgramSession> {
-    return this.http.put<ProgramSession>(`${this.apiUrl}/${id}`, session);
+  updateSession(id: string | null , session: ProgramSession | null): Observable<ProgramSession> {
+    return this.http.put<ProgramSession>(`${this.apiUrl}/${id}/booking`, session);
   }
 
   // Delete a session

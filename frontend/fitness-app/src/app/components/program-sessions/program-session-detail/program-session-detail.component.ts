@@ -6,26 +6,43 @@ import { ProgramSession } from 'src/app/models/program-session.model';
 import { Trainer } from 'src/app/models/trainer.model';
 import { ProgramSessionService } from 'src/app/services/program-session.service';
 import { videoMap } from 'src/assets/videos/videoMap';
+import { canActivateAuthRole } from 'src/app/shared/guards/auth-role.guard';
+import {FormControl, FormGroup, NgForm, ReactiveFormsModule, Validators} from '@angular/forms';
+import { ToastService } from 'src/app/services/toast.service';
 
 @Component({
   selector: 'app-program-session-detail',
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule,ReactiveFormsModule],
   templateUrl: './program-session-detail.component.html',
   styleUrl: './program-session-detail.component.scss'
 })
 export class ProgramSessionDetailComponent implements OnInit {
-  constructor(private route: ActivatedRoute, private sessionService: ProgramSessionService,private sanitizer: DomSanitizer) { }
+  constructor(private route: ActivatedRoute, private sessionService: ProgramSessionService, private sanitizer: DomSanitizer,private toastService:ToastService) { }
+  sessionId: string | null = null;
 
-  programSession: ProgramSession | null = null;
+  programSession!: ProgramSession;
   isLoading = true;
   errorMessage: string | null = null;
   safeVideoUrl: SafeResourceUrl | null = null;
+  isOpen = false;
+  programSessionForm!: FormGroup;
 
   ngOnInit(): void {
-    const sessionId = this.route.snapshot.paramMap.get('id');
+    
+    this.programSessionForm = new FormGroup({
+      url: new FormControl(""),
+      name: new FormControl(this.programSession?.name,[Validators.required]),
+      description: new FormControl(this.programSession?.description,[Validators.required]),
+      startTime: new FormControl(this.convertToDateTime(this.programSession?.startTime),[Validators.required]),
+      endTime: new FormControl(this.convertToDateTime(this.programSession?.endTime),[Validators.required])
 
-    if (sessionId) {
-      this.sessionService.getSessionById(sessionId).subscribe({
+    })
+
+
+    this.sessionId = this.route.snapshot.paramMap.get('id');
+
+    if (this.sessionId) {
+      this.sessionService.getSessionById(this.sessionId).subscribe({
         next: (session) => {
           this.programSession = session;
           this.safeVideoUrl = this.sanitizeVideoUrl(session.name);
@@ -60,4 +77,58 @@ export class ProgramSessionDetailComponent implements OnInit {
 
     return this.sanitizer.bypassSecurityTrustResourceUrl(fullUrl);
   }
+
+  openModal() {
+    this.isOpen = true;
+    this.programSessionForm = new FormGroup({
+      url: new FormControl(""),
+      name: new FormControl(this.programSession?.name,[Validators.required]),
+      description: new FormControl(this.programSession?.description,[Validators.required]),
+      startTime: new FormControl(this.convertToDateTime(this.programSession?.startTime) ,[Validators.required]),
+      endTime: new FormControl(this.convertToDateTime(this.programSession?.endTime),[Validators.required])
+
+    })
+    
+  }
+
+  closeModal() {
+    this.isOpen = false;
+  }
+
+  // hasRequiredRoles(str:string){
+  //   this.canActivateAuthRole.
+  // }
+
+  saveProgramSessionDetails(programSessionForm:any)
+  {
+    console.log("Program Session Details Event Saved",programSessionForm.value);
+    debugger
+    this.programSession.name = programSessionForm.value.name ;
+    this.programSession.description = programSessionForm.value.description ;
+    this.programSession.startTime = programSessionForm.value.startTime;
+    this.programSession.endTime = programSessionForm.value.endTime ;
+    this.sessionService.updateSession(this.sessionId,this.programSession).subscribe({
+    next:()=>{
+      console.log("Session Details Updated Successfully!!!");
+      this.toastService.showToast('success','Program Sessions fetched successfully!!!',3000);
+    },
+    error:(err)=>{
+      console.log("Session Details Update Failed!!!");
+    }
+    })
+  }
+
+  convertToDateTime(str:any)
+  {
+    if(str === null || str === undefined || str.trim() === '')
+    {
+      return null;
+    }
+    else{
+      console.log(new Date(str))
+      return new Date(str);
+    }
+  }
+
+
 }

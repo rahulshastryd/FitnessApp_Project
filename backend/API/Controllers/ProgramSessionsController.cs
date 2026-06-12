@@ -34,11 +34,29 @@ namespace API.Controllers
         }
 
         //Check logic
-        [Authorize(Roles = "Trainer")]
+        [Authorize(Roles = "Admin,Trainer")]
         [HttpGet("{programSessionId}/bookings")]
         public async Task<IActionResult> GetSessionBookings(Guid programSessionId)
         {
             var bookings = await _sessionService.GetSessionByIdAsync(programSessionId);
+            return Ok(bookings);
+        }
+
+        [Authorize(Roles = "Admin,Trainer")]
+        [HttpPut("{programSessionId}/booking")]
+        public async Task<IActionResult> UpdateSessionBooking(ProgramSession session)
+        {
+            ProgramSession programSession = new ProgramSession
+            {
+                Id = session.Id,
+                Name = session.Name,
+                Description = session.Description,
+                StartTime = session.StartTime,
+                EndTime = session.EndTime,
+                TrainerId = session.TrainerId,
+                Trainer = session.Trainer
+            };
+            var bookings = _sessionService.UpdateSessionByIdAsync(programSession);
             return Ok(bookings);
         }
     }

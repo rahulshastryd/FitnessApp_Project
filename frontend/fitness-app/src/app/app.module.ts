@@ -7,6 +7,7 @@ import { SharedModule } from './shared/shared.module';
 import { FooterComponent } from './shared/ui/footer/footer.component';
 import { NavbarComponent } from './shared/ui/navbar/navbar.component';
 import { HttpClient } from '@angular/common/http';
+import { FormsModule } from '@angular/forms';
 
 
 
@@ -17,6 +18,7 @@ import { HttpClient } from '@angular/common/http';
   imports: [
     BrowserModule,
     AppRoutingModule,
+    FormsModule,
     SharedModule,
     HttpClient,
     FooterComponent, NavbarComponent
